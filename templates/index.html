@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Job Listings</h2>
+
+<form method="get" action="{{ url_for('home') }}" class="search-form">
+    <input type="text" name="q" placeholder="Search by job title" value="{{ search_query }}">
+    
+    <select name="location">
+        <option value="">All Locations</option>
+        {% for loc in locations %}
+        <option value="{{ loc }}" {% if loc == location_filter %}selected{% endif %}>{{ loc }}</option>
+        {% endfor %}
+    </select>
+    
+    <select name="category">
+        <option value="">All Categories</option>
+        {% for cat in categories %}
+        <option value="{{ cat }}" {% if cat == category_filter %}selected{% endif %}>{{ cat }}</option>
+        {% endfor %}
+    </select>
+    
+    <select name="job_type">
+        <option value="">All Types</option>
+        {% for jt in types %}
+        <option value="{{ jt }}" {% if jt == type_filter %}selected{% endif %}>{{ jt }}</option>
+        {% endfor %}
+    </select>
+    
+    <button type="submit">Filter</button>
+</form>
+
+<ul class="job-list">
+    {% for job in jobs %}
+    <li class="job-item">
+        <h3><a href="{{ url_for('job_detail', job_id=job.id) }}">{{ job.title }}</a></h3>
+        <p><strong>Organization:</strong> {{ job.organization.name }}</p>
+        <p><strong>Location:</strong> {{ job.location }}</p>
+        <p><strong>Type:</strong> {{ job.job_type }} | <strong>Category:</strong> {{ job.category }}</p>
+        <a href="{{ job.apply_link }}" class="apply-button" target="_blank">Apply Here</a>
+    </li>
+    {% else %}
+    <li>No jobs found.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

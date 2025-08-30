@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Admin Dashboard</h2>
+<h3>Organizations</h3>
+<a href="{{ url_for('add_organization') }}">Add New Organization</a>
+<ul>
+    {% for org in organizations %}
+    <li>
+        {{ org.name }} - <a href="{{ org.website }}">{{ org.website }}</a> | 
+    </li>
+    {% endfor %}
+</ul>
+
+<h3>Jobs</h3>
+<a href="{{ url_for('add_job') }}">Add New Job</a>
+<ul>
+    {% for job in jobs %}
+    <li>
+        {{ job.title }} at {{ job.organization.name }} ({{ job.location }})  
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}
